@@ -10,7 +10,9 @@ const InnovativeTeaching = ({ departmentName }) => {
     const fetchInnovativeTeaching = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/innovative/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/innovative/${departmentId}`
         );
         console.log("Fetched innovative teaching data:", response.data);
         setInnovativeTeaching(response.data.data || []);

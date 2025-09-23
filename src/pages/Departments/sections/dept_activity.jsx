@@ -24,7 +24,9 @@ const Activities = ({ departmentName }) => {
     try {
       const departmentSlug = departmentId[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/department/activities/${departmentSlug}`
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/department/activities/${departmentSlug}`
       );
       if (
         response.data.success &&

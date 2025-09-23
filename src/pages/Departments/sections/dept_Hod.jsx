@@ -22,7 +22,7 @@ const HeadOfDepartment = ({ departmentName }) => {
     try {
       const departmentSlug = dept_url[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/hod-desk/${departmentSlug}`
+        `${import.meta.env.VITE_admin_server}/api/hod-desk/${departmentSlug}`
       );
       console.log(`Fetched ${departmentName} Department Text:`, response.data);
 

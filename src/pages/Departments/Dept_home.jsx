@@ -12,7 +12,9 @@ const Dept_home = () => {
 
   const fetchContent = async () => {
     try {
-      const res = await axios.get("http://localhost:3663/api/department/home");
+      const res = await axios.get(
+        `${import.meta.env.VITE_admin_server}/api/department/home`
+      );
       console.log("Fetched content:", res.data);
       setContent(res.data[0].Content);
     } catch (err) {

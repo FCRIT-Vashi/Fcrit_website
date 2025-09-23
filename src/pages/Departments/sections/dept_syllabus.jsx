@@ -23,7 +23,9 @@ const Syllabus = ({ departmentName }) => {
     try {
       const departmentSlug = departmentId[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/department/text/${departmentSlug}/syllabus`
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/department/text/${departmentSlug}/syllabus`
       );
       // console.log("Syllabus Text", response.data);
 

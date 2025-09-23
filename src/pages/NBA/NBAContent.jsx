@@ -56,7 +56,7 @@
 //   useEffect(() => {
 //     const fetchFiles = async () => {
 //       try {
-//         const response = await axios.get(`http://localhost:3663/api/nba-naac/files/${sectionName}`);
+//         const response = await axios.get(`${import.meta.env.VITE_admin_server}/api/nba-naac/files/${sectionName}`);
 //         setFiles(response.data);
 //       } catch (error) {
 //         console.error(`Error fetching ${sectionName} files:`, error);
@@ -108,7 +108,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "react-quill/dist/quill.snow.css";
 
-const backendBaseUrl = "http://localhost:3663";
+const backendBaseUrl = `${import.meta.env.VITE_admin_server}`;
 
 // Home Content component (remains unchanged)
 const HomeContent = () => {

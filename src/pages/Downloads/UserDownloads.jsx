@@ -26,7 +26,7 @@ const UserDownloads = () => {
     try {
       setLoading(true);
       const response = await fetch(
-        "http://localhost:3663/api/downloads/downloads"
+        `${import.meta.env.VITE_admin_server}/api/downloads/downloads`
       );
       const result = await response.json();
       if (result.success) {
@@ -46,7 +46,7 @@ const UserDownloads = () => {
     if (!pdfPath) return "#";
     return pdfPath.startsWith("http")
       ? pdfPath
-      : `http://localhost:3663${pdfPath}`;
+      : `${import.meta.env.VITE_admin_server}${pdfPath}`;
   };
 
   const handleDownload = (download) => {

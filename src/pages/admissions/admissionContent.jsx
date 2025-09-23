@@ -14,7 +14,9 @@ export const AdmissionPro = () => {
   const fetchContent = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/admissions/sections/admission_process"
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/admissions/sections/admission_process`
       );
       console.log("Fetched admission process content:", response.data);
 
@@ -127,7 +129,9 @@ export const UnderG = () => {
   const fetchContent = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/admissions/sections/admission_undergraduate"
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/admissions/sections/admission_undergraduate`
       );
       console.log("Fetched undergraduate content:", response.data);
 
@@ -219,7 +223,9 @@ export const PostG = () => {
   const fetchContent = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/admissions/sections/admission_postgraduate"
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/admissions/sections/admission_postgraduate`
       );
       console.log("Fetched postgraduate content:", response.data);
 
@@ -292,7 +298,9 @@ export const PhD = () => {
   const fetchContent = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/admissions/sections/admission_phd"
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/admissions/sections/admission_phd`
       );
       console.log("Fetched PhD content:", response.data);
 
@@ -377,7 +385,9 @@ export const Fees = () => {
   const fetchContent = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/admissions/sections/admission_fee_payment"
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/admissions/sections/admission_fee_payment`
       );
       console.log("Fetched fee payment content:", response.data);
 

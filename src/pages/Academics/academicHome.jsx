@@ -41,7 +41,9 @@ export const Homee = () => {
 
   const fetchContent = async () => {
     try {
-      const res = await axios.get("http://localhost:3663/api/academic/home");
+      const res = await axios.get(
+        `${import.meta.env.VITE_admin_server}/api/academic/home`
+      );
       console.log("Fetched content:", res.data);
       setContent(res.data.result[0].Content);
     } catch (err) {

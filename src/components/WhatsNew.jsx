@@ -12,19 +12,19 @@ function WhatsNew() {
       try {
         // Fetch announcements
         const announcementsRes = await axios.get(
-          "http://localhost:3663/api/home/announcements"
+          `${import.meta.env.VITE_admin_server}/api/home/announcements`
         );
         setAnnouncements(announcementsRes.data?.result || []);
 
         // Fetch achievements
         const achievementsRes = await axios.get(
-          "http://localhost:3663/api/home/achievements"
+          `${import.meta.env.VITE_admin_server}/api/home/achievements`
         );
         setAchievements(achievementsRes.data?.result || []);
 
         // Fetch admissions
         const admissionsRes = await axios.get(
-          "http://localhost:3663/api/home/admissions"
+          `${import.meta.env.VITE_admin_server}/api/home/admissions`
         );
         setAdmissions(admissionsRes.data?.result || []);
       } catch (err) {

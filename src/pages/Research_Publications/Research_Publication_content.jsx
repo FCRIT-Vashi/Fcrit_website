@@ -8,7 +8,7 @@ export const Home = () => {
     const fetchResearchText = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:3663/api/department/research/home"
+          `${import.meta.env.VITE_admin_server}/api/department/research/home`
         );
         setResearchText(response.data);
       } catch (error) {
@@ -46,7 +46,9 @@ const PdfSection = ({ section }) => {
     const fetchPdfs = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/research/pdf?section=${section}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/research/pdf?section=${section}`
         );
         setPdfs(response.data);
       } catch (error) {
@@ -67,7 +69,7 @@ const PdfSection = ({ section }) => {
           {pdfs.map((pdf) => (
             <li key={pdf.id}>
               <a
-                href={`http://localhost:3663${pdf.content}`}
+                href={`${import.meta.env.VITE_admin_server}${pdf.content}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 hover:underline"

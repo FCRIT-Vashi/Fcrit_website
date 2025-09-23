@@ -81,7 +81,7 @@ const About = ({ departmentName }) => {
   const fetchImages = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:3663/api/home/carousel/${section}`
+        `${import.meta.env.VITE_admin_server}/api/home/carousel/${section}`
       );
       // console.log("Fetched images:", response.data);
       setImages(response.data);
@@ -94,7 +94,7 @@ const About = ({ departmentName }) => {
     try {
       const departmentSlug = dept_url[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/department/home/${departmentSlug}`
+        `${import.meta.env.VITE_admin_server}/api/department/home/${departmentSlug}`
       );
       console.log(`Fetched ${departmentName} Department Text:`, response.data);
 
@@ -115,7 +115,7 @@ const About = ({ departmentName }) => {
     try {
       const departmentSlug = dept_url[departmentName];
       const responseVision = await axios.get(
-        `http://localhost:3663/api/department/vision/${departmentSlug}`
+        `${import.meta.env.VITE_admin_server}/api/department/vision/${departmentSlug}`
       );
       console.log(
         `Fetched ${departmentName} Department Vision Text:`,
@@ -148,7 +148,7 @@ const About = ({ departmentName }) => {
     try {
       const departmentSlug = dept_url[departmentName];
       const responseObjective = await axios.get(
-        `http://localhost:3663/api/department/objectives/${departmentSlug}`
+        `${import.meta.env.VITE_admin_server}/api/department/objectives/${departmentSlug}`
       );
       console.log(
         `Fetched ${departmentName} Department Objective Text:`,
@@ -207,7 +207,7 @@ const About = ({ departmentName }) => {
           {images.map((image, index) => (
             <div className="px-0" key={index}>
               <img
-                src={`http://localhost:3663${image.imageUrl}`}
+                src={`${import.meta.env.VITE_admin_server}${image.imageUrl}`}
                 alt={image.altText}
                 className="w-screen h-96 object-cover brightness-90 transition hover:brightness-100 hover:scale-105"
               />

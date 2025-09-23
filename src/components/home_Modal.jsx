@@ -28,7 +28,7 @@ const HomeModal = () => {
   const fetchImages = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/home/carousel/home_modal"
+        `${import.meta.env.VITE_admin_server}/api/home/carousel/home_modal`
       );
       setDisplayImg(response.data);
     } catch (err) {
@@ -58,7 +58,9 @@ const HomeModal = () => {
               &times;
             </button>
             <img
-              src={`http://localhost:3663${displayImg[0].imageUrl}`}
+              src={`${import.meta.env.VITE_admin_server}${
+                displayImg[0].imageUrl
+              }`}
               alt={displayImg[0].altText || "Modal Image"}
               className="w-full h-auto rounded-t-lg"
             />

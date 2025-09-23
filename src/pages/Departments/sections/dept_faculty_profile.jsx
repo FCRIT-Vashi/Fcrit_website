@@ -32,7 +32,7 @@ const ProfilePage = () => {
   const fetchProfile = async () => {
     try {
       const response = await axios.get(
-        `http://localhost:3663/api/profile/${id}`
+        `${import.meta.env.VITE_admin_server}/api/profile/${id}`
       );
       console.log("Fetched profile:", response.data);
       setProfile(response.data);
@@ -47,9 +47,9 @@ const ProfilePage = () => {
 
     try {
       // Use your proxy to get the image with proper CORS headers
-      const proxyUrl = `http://localhost:3663/api/image-proxy?url=${encodeURIComponent(
-        url
-      )}`;
+      const proxyUrl = `${
+        import.meta.env.VITE_admin_server
+      }/api/image-proxy?url=${encodeURIComponent(url)}`;
       const res = await fetch(proxyUrl);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
 
@@ -120,7 +120,7 @@ const ProfilePage = () => {
     try {
       // 1) Fetch profile fresh
       const { data: fetchedProfile } = await axios.get(
-        `http://localhost:3663/api/profile/${id}`
+        `${import.meta.env.VITE_admin_server}/api/profile/${id}`
       );
 
       // 2) Get image via proxy

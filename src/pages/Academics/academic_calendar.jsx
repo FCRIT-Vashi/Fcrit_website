@@ -9,7 +9,9 @@ export const AcademicCalender = () => {
   useEffect(() => {
     const fetchCalendars = async () => {
       try {
-        const res = await fetch("http://localhost:3663/api/academic/calendar");
+        const res = await fetch(
+          `${import.meta.env.VITE_admin_server}/api/academic/calendar`
+        );
         const data = await res.json();
         const calendarArray = data.result || [];
 
@@ -39,7 +41,9 @@ export const AcademicCalender = () => {
   };
 
   const getPdfUrl = (path) =>
-    path?.startsWith("http") ? path : `http://localhost:3663${path}`;
+    path?.startsWith("http")
+      ? path
+      : `${import.meta.env.VITE_admin_server}${path}`;
 
   if (loading) return <p className="text-center py-10">Loading...</p>;
   if (error) return <p className="text-center text-red-600 py-10">{error}</p>;

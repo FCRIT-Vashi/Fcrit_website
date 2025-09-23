@@ -13,7 +13,9 @@ const StudentAssociation = ({ departmentName }) => {
     const fetchAssociations = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/associations/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/associations/${departmentId}`
         );
         console.log("Fetched associations data:", response.data);
         setAssociations(response.data.data || []);
