@@ -26,7 +26,9 @@ const CommitteesBoardOfStudy = ({ departmentName }) => {
     try {
       const departmentSlug = departmentId[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/department/text/${departmentSlug}/committees`
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/department/text/${departmentSlug}/committees`
       );
       console.log("CBS Text", response.data);
 

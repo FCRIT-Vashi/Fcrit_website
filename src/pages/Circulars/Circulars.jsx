@@ -11,7 +11,9 @@ function Circulars() {
   useEffect(() => {
     const fetchCirculars = async () => {
       try {
-        const response = await axios.get("http://localhost:3663/api/home/circulars");
+        const response = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/home/circulars`
+        );
         setCirculars(response.data?.result || []);
         setLoading(false);
       } catch (err) {
@@ -64,7 +66,7 @@ function Circulars() {
           </h2>
           <div className="w-20 h-1 bg-[#AE9142]"></div>
         </div>
-        
+
         <div className="overflow-x-auto shadow-lg rounded-lg">
           <table className="w-full border-collapse bg-white">
             <thead>
@@ -85,8 +87,8 @@ function Circulars() {
             </thead>
             <tbody>
               {circulars.map((circular, index) => (
-                <tr 
-                  key={circular.id} 
+                <tr
+                  key={circular.id}
                   className={`${
                     index % 2 === 0 ? "bg-gray-50" : "bg-white"
                   } hover:bg-[#AE9142]/10 transition-colors duration-200`}
@@ -102,16 +104,18 @@ function Circulars() {
                   </td>
                   <td className="border border-gray-300 px-4 py-3 text-sm">
                     {circular.attachment ? (
-                      <a 
-                        href={circular.attachment} 
-                        target="_blank" 
+                      <a
+                        href={circular.attachment}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="text-[#AE9142] hover:text-[#0C2340] underline break-all transition-colors duration-200"
                       >
                         View Attachment
                       </a>
                     ) : (
-                      <span className="text-gray-400 italic">No attachment</span>
+                      <span className="text-gray-400 italic">
+                        No attachment
+                      </span>
                     )}
                   </td>
                 </tr>
@@ -121,7 +125,7 @@ function Circulars() {
         </div>
 
         <div className="mt-4 text-sm text-gray-600 text-center">
-          Total: {circulars.length} circular{circulars.length !== 1 ? 's' : ''}
+          Total: {circulars.length} circular{circulars.length !== 1 ? "s" : ""}
         </div>
       </div>
     );

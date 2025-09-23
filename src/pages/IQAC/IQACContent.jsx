@@ -7,7 +7,7 @@ const Section = ({ title, sectionKey }) => {
     const fetchData = async () => {
       try {
         const res = await axios.get(
-          "http://localhost:3663/api/iqac/sections/" +
+          `${import.meta.env.VITE_admin_server}/api/iqac/sections/` +
             encodeURIComponent(sectionKey)
         );
         setHtml(res.data?.content?.content ?? res.data?.content ?? "");

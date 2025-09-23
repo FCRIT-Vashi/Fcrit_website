@@ -23,7 +23,9 @@ const TimeTable = ({ departmentName }) => {
     try {
       const departmentSlug = departmentId[departmentName];
       const response = await axios.get(
-        `http://localhost:3663/api/department/text/${departmentSlug}/timetable`
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/department/text/${departmentSlug}/timetable`
       );
       console.log(response.data);
       if (response.data.success && response.data.data) {

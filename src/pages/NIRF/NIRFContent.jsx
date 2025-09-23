@@ -1,5 +1,3 @@
-
-
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 
@@ -9,9 +7,12 @@ const NIRFYearComponent = ({ year }) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get("http://localhost:3663/api/nirf/data", {
-          params: { year },
-        });
+        const response = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/nirf/data`,
+          {
+            params: { year },
+          }
+        );
         setData(response.data);
       } catch (error) {
         console.error(`Error fetching NIRF ${year} data:`, error);
@@ -21,7 +22,7 @@ const NIRFYearComponent = ({ year }) => {
   }, [year]);
 
   // Define the backend base URL
-  const backendBaseUrl = "http://localhost:3663";
+  const backendBaseUrl = `${import.meta.env.VITE_admin_server}`;
   // Construct the full PDF URL
   const pdfUrl = data.pdf_url ? `${backendBaseUrl}${data.pdf_url}` : "";
 
@@ -29,7 +30,9 @@ const NIRFYearComponent = ({ year }) => {
     <div className="p-8 bg-gray-50 min-h-screen font-sans">
       <h1 className="text-3xl font-semibold mb-6">NIRF {year}</h1>
       <div className="border-t-2 border-blue-500 my-4"></div>
-      <div className="mb-6 text-lg">{data.content || "No content available"}</div>
+      <div className="mb-6 text-lg">
+        {data.content || "No content available"}
+      </div>
       {pdfUrl ? (
         <iframe
           src={pdfUrl}

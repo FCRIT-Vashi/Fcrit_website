@@ -9,9 +9,12 @@ export const Institutions_Innovation_Council = () => {
   useEffect(() => {
     const fetchContent = async () => {
       try {
-        const res = await axios.get("http://localhost:3663/api/iic/text", {
-          params: { section: "iic_council" },
-        });
+        const res = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/iic/text`,
+          {
+            params: { section: "iic_council" },
+          }
+        );
         setContent(res.data?.content || "<p>No content available.</p>");
       } catch (err) {
         console.error("Error fetching IIC content:", err);
@@ -45,9 +48,12 @@ export const Innovation_and_Startup_Policy = () => {
   useEffect(() => {
     const fetchText = async () => {
       try {
-        const res = await axios.get("http://localhost:3663/api/iic/text", {
-          params: { section: "iic_policy" },
-        });
+        const res = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/iic/text`,
+          {
+            params: { section: "iic_policy" },
+          }
+        );
         setText(res.data?.content || "<p>No content available.</p>");
       } catch (err) {
         console.error("Error fetching policy text:", err);
@@ -57,7 +63,9 @@ export const Innovation_and_Startup_Policy = () => {
 
     const fetchPDFs = async () => {
       try {
-        const res = await axios.get("http://localhost:3663/api/iic/pdf");
+        const res = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/iic/pdf`
+        );
         setPdfs(res.data || []);
       } catch (err) {
         console.error("Error fetching PDFs:", err);
@@ -87,7 +95,9 @@ export const Innovation_and_Startup_Policy = () => {
             </h2>
             <div className="border-t-2 border-blue-500 my-2"></div>
             <iframe
-              src={`http://localhost:3663/cdn/IIC/${pdf.file_url}`}
+              src={`${import.meta.env.VITE_admin_server}/cdn/IIC/${
+                pdf.file_url
+              }`}
               width="100%"
               height="700px"
               title={pdf.title}

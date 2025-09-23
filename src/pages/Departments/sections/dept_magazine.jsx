@@ -11,7 +11,9 @@ const Magazine = ({ departmentName }) => {
     const fetchMagazines = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/magazines/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/magazines/${departmentId}`
         );
         console.log("Fetched magazines data:", response.data);
         setMagazines(response.data.data || []);

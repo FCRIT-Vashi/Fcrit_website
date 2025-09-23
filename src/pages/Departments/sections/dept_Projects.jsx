@@ -28,7 +28,9 @@ const Projects = ({ departmentName }) => {
         return;
       }
       const response = await axios.get(
-        `http://localhost:3663/api/department/projects/undergraduate/${departmentSlug}`
+        `${
+          import.meta.env.VITE_admin_server
+        }/api/department/projects/undergraduate/${departmentSlug}`
       );
       console.log(`Fetched ${departmentName} Projects Data:`, response.data);
 

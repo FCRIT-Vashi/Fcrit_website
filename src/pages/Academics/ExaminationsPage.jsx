@@ -21,7 +21,7 @@ const ExaminationsPage = () => {
     const fetchData = async () => {
       try {
         const response = await fetch(
-          "http://localhost:3663/api/academic/examinations"
+          `${import.meta.env.VITE_admin_server}/api/academic/examinations`
         );
         if (!response.ok) {
           throw new Error("Network response was not ok");
@@ -129,7 +129,7 @@ const ExaminationsPage = () => {
             >
               <span>{item.name}</span>
               <a
-                href={`http://localhost:3663${item.link}`}
+                href={`${import.meta.env.VITE_admin_server}${item.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#0c2340] px-4 py-2 transition-all flex items-center"
@@ -175,7 +175,7 @@ const ExaminationsPage = () => {
                       >
                         <span>{exam.title}</span>
                         <a
-                          href={`http://localhost:3663${exam.link}`}
+                          href={`${import.meta.env.VITE_admin_server}${exam.link}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="text-[#0c2340] hover:text-blue-900 flex items-center"
@@ -207,7 +207,7 @@ const ExaminationsPage = () => {
                 {item.title} ({item.year})
               </span>
               <a
-                href={`http://localhost:3663${item.link}`}
+                href={`${import.meta.env.VITE_admin_server}${item.link}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-[#0c2340] px-4 py-2 flex items-center"

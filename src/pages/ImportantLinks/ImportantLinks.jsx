@@ -11,7 +11,7 @@ const ImportantLinks = () => {
         setLoading(true);
         setError(null);
         const response = await fetch(
-          "http://localhost:3663/api/important-links"
+          `${import.meta.env.VITE_admin_server}/api/important-links`
         );
         const result = await response.json();
         if (result.success) {

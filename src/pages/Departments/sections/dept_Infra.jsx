@@ -19,7 +19,9 @@ const Infrastructure = ({ departmentName }) => {
     const fetchInfrastructure = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/infrastructure/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/infrastructure/${departmentId}`
         );
         console.log("Fetched infrastructure data:", response.data);
         setInfrastructure(response.data.data || []);

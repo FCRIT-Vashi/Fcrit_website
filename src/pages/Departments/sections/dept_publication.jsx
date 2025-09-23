@@ -11,7 +11,9 @@ const Publications = ({ departmentName }) => {
     const fetchPublications = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/publications/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/publications/${departmentId}`
         );
         console.log("Fetched publications data:", response.data);
         setPublications(response.data.data || []);

@@ -16,7 +16,7 @@ const Academics = () => {
 
   const fetchLinks = async () => {
     try {
-      const response = await fetch("http://localhost:3663/api/academic/links");
+      const response = await fetch(`${import.meta.env.VITE_admin_server}/api/academic/links`);
       const data = await response.json();
       console.log("Fetched link data:", data);
       setLinkData(data.result); // Store the array of links

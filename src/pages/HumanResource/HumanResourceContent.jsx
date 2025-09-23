@@ -12,7 +12,7 @@ export const Teaching_Staff = () => {
   const fetchPDFs = async (category, setter) => {
     try {
       const response = await axios.get(
-        `http://localhost:3663/api/humanResource/pdf/${category}`
+        `${import.meta.env.VITE_admin_server}/api/humanResource/pdf/${category}`
       );
       setter(response.data);
     } catch (err) {
@@ -32,7 +32,9 @@ export const Teaching_Staff = () => {
           {pdfs.map((pdf, idx) => (
             <li key={idx}>
               <a
-                href={`http://localhost:3663/cdn/${pdf.file_url}`}
+                href={`${import.meta.env.VITE_admin_server}/cdn/${
+                  pdf.file_url
+                }`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-600 underline"
@@ -60,7 +62,7 @@ export const Non_Teaching_Staff = () => {
   const fetchPDFs = async (category, setter) => {
     try {
       const response = await axios.get(
-        `http://localhost:3663/api/humanResource/pdf/${category}`
+        `${import.meta.env.VITE_admin_server}/api/humanResource/pdf/${category}`
       );
       setter(response.data);
     } catch (err) {
@@ -82,7 +84,7 @@ export const Non_Teaching_Staff = () => {
 
       {pdfs.length > 0 ? (
         <iframe
-          src={`http://localhost:3663/cdn/${pdfs[0].file_url}`}
+          src={`${import.meta.env.VITE_admin_server}/cdn/${pdfs[0].file_url}`}
           width="100%"
           height="800px"
           title="Non-Technical"

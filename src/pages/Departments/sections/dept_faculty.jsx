@@ -31,8 +31,12 @@ const FacultySupportingStaff = ({ departmentName }) => {
       setLoading(true);
       try {
         const [deptRes, facRes] = await Promise.all([
-          axios.get("http://localhost:3663/api/faculties/departments"),
-          axios.get("http://localhost:3663/api/faculties?limit=1000"),
+          axios.get(
+            `${import.meta.env.VITE_admin_server}/api/faculties/departments`
+          ),
+          axios.get(
+            `${import.meta.env.VITE_admin_server}/api/faculties?limit=1000`
+          ),
         ]);
         setDepartments(deptRes.data);
         setFaculties(facRes.data);

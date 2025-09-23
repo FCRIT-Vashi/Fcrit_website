@@ -8,7 +8,9 @@ function News() {
   useEffect(() => {
     const fetchNews = async () => {
       try {
-        const res = await axios.get("http://localhost:3663/api/home/news");
+        const res = await axios.get(
+          `${import.meta.env.VITE_admin_server}/api/home/news`
+        );
         // res.data.result is an array of rows – take the subject for the marquee
         const titles = res.data?.result?.map((row) => row) || []; // Store the full row to access attachment as well
         setNewsItems(titles);

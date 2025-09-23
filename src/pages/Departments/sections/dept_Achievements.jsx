@@ -11,7 +11,9 @@ const Achievements = ({ departmentName }) => {
     const fetchAchievements = async () => {
       try {
         const response = await axios.get(
-          `http://localhost:3663/api/department/achievements/${departmentId}`
+          `${
+            import.meta.env.VITE_admin_server
+          }/api/department/achievements/${departmentId}`
         );
         console.log("Fetched achievements data:", response.data);
         setAchievements(response.data.data || []);

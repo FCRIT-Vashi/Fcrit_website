@@ -64,7 +64,7 @@ function AboutUs() {
   const fetchImages = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/home/carousel/home_carousel"
+        `${import.meta.env.VITE_admin_server}/api/home/carousel/home_carousel`
       );
       // console.log("Fetched images:", response.data);
       setImages(response.data);
@@ -76,7 +76,7 @@ function AboutUs() {
   const fetchText = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:3663/api/home/introtext"
+        `${import.meta.env.VITE_admin_server}/api/home/introtext`
       );
       console.log("Fetched Text:", response.data);
       setIntroText(response.data);
@@ -112,7 +112,7 @@ function AboutUs() {
           {images.map((image, index) => (
             <div className="px-0" key={index}>
               <img
-                src={`http://localhost:3663${image.imageUrl}`}
+                src={`${import.meta.env.VITE_admin_server}${image.imageUrl}`}
                 alt={image.altText}
                 className="w-screen h-96 object-cover brightness-90 transition hover:brightness-100 hover:scale-105"
               />

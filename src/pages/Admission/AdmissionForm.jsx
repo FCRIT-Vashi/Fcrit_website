@@ -45,12 +45,18 @@ const AdmissionForm = () => {
     });
 
     try {
-      const response = await axios.post("http://localhost:3663/api/admission/apply", data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
-      setMessage(response.data.message || "Application submitted successfully.");
+      const response = await axios.post(
+        `${import.meta.env.VITE_admin_server}/api/admission/apply`,
+        data,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+          },
+        }
+      );
+      setMessage(
+        response.data.message || "Application submitted successfully."
+      );
       setFormData({
         name: "",
         email: "",
@@ -142,7 +148,12 @@ const AdmissionForm = () => {
         </div>
         <div>
           <label>Photo:</label>
-          <input type="file" name="photo" accept="image/*" onChange={handlePhotoChange} />
+          <input
+            type="file"
+            name="photo"
+            accept="image/*"
+            onChange={handlePhotoChange}
+          />
         </div>
         <div>
           <label>Documents (PDF, images):</label>
