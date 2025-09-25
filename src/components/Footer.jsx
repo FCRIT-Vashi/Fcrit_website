@@ -7,6 +7,7 @@ import {
   FaYoutube,
   FaLinkedin,
 } from "react-icons/fa";
+import logo from "../assets/imgs/fcritlogo.png";
 
 const Footer = () => {
   return (
@@ -17,11 +18,7 @@ const Footer = () => {
           <a href="/">
             <div className="footer-section text-center md:text-left">
               <div className="mb-2 md:ml-24 flex justify-center md:justify-start">
-                <img
-                  src="/src/assets/imgs/fcritlogo.png"
-                  alt="FCRIT Logo"
-                  className="w-20 h-20 mb-1"
-                />
+                <img src={logo} alt="FCRIT Logo" className="w-20 h-20 mb-1" />
               </div>
               <div className="pl-0 pt-0">
                 <div className="relative top-3 left-1">

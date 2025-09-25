@@ -6,6 +6,7 @@ import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import { useMediaQuery } from "react-responsive";
 import { useEffect } from "react";
 import axios from "axios";
+import campus from "../assets/imgs/campus.png";
 
 const CustomNextArrow = ({ onClick }) => (
   <button
@@ -144,7 +145,7 @@ function AboutUs() {
         </div>
         <div className="hidden md:flex justify-center items-center flex-1 w-[320px] h-[494px]">
           <img
-            src="/src/assets/imgs/campus.png"
+            src={campus}
             alt="Campus"
             className="relative max-w-[300px] h-[460px] mt-[0px] ml-0 border-[3px] shadow-[inset_0_0_0_5px #AE9142]"
           />
